@@ -1,6 +1,4 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:sellerside_mart_app/constants/exports.dart';
 import 'package:sellerside_mart_app/firebase/firebase_constants.dart';
 
@@ -30,7 +28,7 @@ class ChatController extends GetxController {
     try {
       final snapshot =
           await chats
-              .where("users", isEqualTo: {buyerId: null, sellerId: null})
+              .where("users", isEqualTo: {buyerId: buyerId, sellerId: sellerId})
               .limit(1)
               .get();
 
@@ -40,7 +38,7 @@ class ChatController extends GetxController {
         final doc = await chats.add({
           "created_on": null,
           "last_msg": "",
-          "users": {buyerId: null, sellerId: null},
+          "users": {buyerId: buyerId, sellerId: sellerId},
           "toId": "",
           "fromId": "",
           "buyer_Name": buyerName,
@@ -49,7 +47,7 @@ class ChatController extends GetxController {
         chatDocId = doc.id;
       }
     } catch (e) {
-      print("Error getting/creating chat ID: $e");
+      // print("Error getting/creating chat ID: $e");
     }
 
     isLoading.value = false;

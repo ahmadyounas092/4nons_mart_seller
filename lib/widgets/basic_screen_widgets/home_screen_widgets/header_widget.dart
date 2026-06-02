@@ -4,6 +4,52 @@ import 'package:sellerside_mart_app/firebase/firebase_constants.dart';
 import 'package:sellerside_mart_app/services/store_services.dart';
 
 Widget headerWidget() {
+  // Check if user is logged in
+  if (currentUser?.uid == null) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              HomeButtons(
+                title: "Products",
+                count: "0",
+                buttonColor: indigoColor,
+                icon: icProducts,
+              ),
+              HomeButtons(
+                title: "Orders",
+                count: "0",
+                buttonColor: tealColor,
+                icon: icOrders,
+              ),
+            ],
+          ),
+          10.heightBox,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              HomeButtons(
+                title: "Total Sales",
+                count: "0",
+                buttonColor: green,
+                icon: icSales,
+              ),
+              HomeButtons(
+                title: "Ratings",
+                count: "0.0",
+                buttonColor: orangeColor,
+                icon: icStar,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 10),
     child: Column(

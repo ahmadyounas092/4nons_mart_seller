@@ -24,7 +24,18 @@ class AuthController extends GetxController {
   // signout method
   Future<void> signOut({context}) async {
     try {
+      // Clear all GetX controllers to remove cached data
+      Get.delete<DashboardController>(force: true);
+      Get.delete<ProfileController>(force: true);
+      Get.delete<ProductsController>(force: true);
+      Get.delete<OrderController>(force: true);
+      Get.delete<ShopController>(force: true);
+
       await auth.signOut();
+
+      // Update currentUser reference
+      updateCurrentUser();
+
       // go to your login or auth screens
       Get.offAll(() => LoginScreen());
     } on FirebaseAuthException catch (e) {

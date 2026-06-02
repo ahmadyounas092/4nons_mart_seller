@@ -12,6 +12,18 @@ class ShopController extends GetxController {
   final shopWebsiteController = TextEditingController();
   final shopDescriptionController = TextEditingController();
 
+  @override
+  void onClose() {
+    // Clear all data when controller is disposed
+    shopNameController.clear();
+    shopAddressController.clear();
+    shopMobileController.clear();
+    shopWebsiteController.clear();
+    shopDescriptionController.clear();
+    isLoading.value = false;
+    super.onClose();
+  }
+
   Future<void> updateShopDetails({
     required String shopName,
     required String shopAddress,

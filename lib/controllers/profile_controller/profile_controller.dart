@@ -25,6 +25,18 @@ class ProfileController extends GetxController {
   var profileImagePath = "".obs;
   var profileImageLink = '';
 
+  @override
+  void onClose() {
+    // Clear all data when controller is disposed
+    userNameController.clear();
+    oldPassController.clear();
+    newPassController.clear();
+    profileImagePath.value = "";
+    profileImageLink = '';
+    isLoading.value = false;
+    super.onClose();
+  }
+
   // functions here
   Future<void> changeImage(ImageSource source) async {
     final img = await ImagePicker().pickImage(source: source);
@@ -81,11 +93,11 @@ class ProfileController extends GetxController {
       Reference ref = FirebaseStorage.instance.ref().child(destination);
       await ref.putFile(File(profileImagePath.value));
       profileImageLink = await ref.getDownloadURL();
-      print("Image uploaded with URL: $profileImageLink");
+      // print("Image uploaded with URL: $profileImageLink");
     } else {
-      print(
-        "File does not exist at the specified path: ${profileImagePath.value}",
-      );
+      // print(
+      //   "File does not exist at the specified path: ${profileImagePath.value}",
+      // );
       return; // Exit the method if the file does not exist
     }
   }
@@ -109,9 +121,9 @@ class ProfileController extends GetxController {
 
     await store.set(dataToUpdate, SetOptions(merge: true));
 
-    print(
-      "Profile updated with new details: Name: $name, Password: $password, Image URL: $imageUrl",
-    );
+    // print(
+    //   "Profile updated with new details: Name: $name, Password: $password, Image URL: $imageUrl",
+    // );
     isLoading(false);
   }
 
@@ -127,7 +139,7 @@ class ProfileController extends GetxController {
           currentUser!.updatePassword(newPassword);
         })
         .catchError((error) {
-          print(error.toString());
+          // print(error.toString());
         });
   }
 }

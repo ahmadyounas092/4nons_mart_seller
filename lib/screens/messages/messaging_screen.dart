@@ -46,10 +46,21 @@ class MessagingScreen extends StatelessWidget {
                         ),
                         tileColor: lightGrey,
                         onTap: () {
+                          // Determine the correct buyer ID
+                          String actualBuyerId;
+                          String actualBuyerName = msg["buyer_Name"].toString();
+
+                          // Get the buyer ID from the users map
+                          Map<String, dynamic> users = msg["users"] ?? {};
+                          actualBuyerId = users.keys.firstWhere(
+                            (key) => key != currentUser!.uid,
+                            orElse: () => msg["fromId"].toString(),
+                          );
+
                           Get.to(
                             () => ChatScreen(
-                              buyerName: msg["buyer_Name"].toString(),
-                              buyerId: msg["fromId"].toString(),
+                              buyerName: actualBuyerName,
+                              buyerId: actualBuyerId,
                             ),
                           );
                         },

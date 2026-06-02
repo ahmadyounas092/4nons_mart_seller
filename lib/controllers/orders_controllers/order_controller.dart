@@ -13,6 +13,16 @@ class OrderController extends GetxController {
 
   RxList orders = [].obs;
 
+  @override
+  void onClose() {
+    // Clear all data when controller is disposed
+    isConfirmed.value = false;
+    onDelivery.value = false;
+    isDelivered.value = false;
+    orders.clear();
+    super.onClose();
+  }
+
   Future<void> getOrdersById(dynamic data) async {
     for (var items in data['orders']) {
       if (items["vendor_id"] == currentUser!.uid) {
@@ -20,13 +30,11 @@ class OrderController extends GetxController {
       }
     }
   }
-  
+
   // function for the order status
 
-Future<void> getOrderStatus({title, status, docId}) async{
+  Future<void> getOrderStatus({title, status, docId}) async {
     var orderStatus = firestore.collection(ordersCollection).doc(docId);
-    await orderStatus.set({
-      title : status
-    }, SetOptions(merge: true));
-}
+    await orderStatus.set({title: status}, SetOptions(merge: true));
+  }
 }

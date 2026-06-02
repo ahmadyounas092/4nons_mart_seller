@@ -8,6 +8,14 @@ class DashboardController extends GetxController {
     super.onInit();
   }
 
+  @override
+  void onClose() {
+    // Clear data when controller is disposed
+    userName.value = "";
+    currentIndex.value = 0;
+    super.onClose();
+  }
+
   RxInt currentIndex = 0.obs;
   RxString userName = "".obs;
 
@@ -49,9 +57,9 @@ class DashboardController extends GetxController {
         userName.value = "Unknown Vendor"; // Or leave it empty
       }
     } catch (e) {
-      print("Error getting user name: $e");
+      // print("Error getting user name: $e");
       userName.value = "Error";
     }
-    print(userName);
+    // print(userName);
   }
 }

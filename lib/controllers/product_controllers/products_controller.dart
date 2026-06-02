@@ -42,13 +42,32 @@ class ProductsController extends GetxController {
 
   // list for all the colors
 
-  final List fixedColors = [...Colors.primaries, Colors.black, Colors.white, Colors.grey];
+  final List fixedColors = [
+    ...Colors.primaries,
+    Colors.black,
+    Colors.white,
+    Colors.grey,
+  ];
 
   // variables
 
   RxString categoryValue = "".obs;
   RxString subcategoryValue = "".obs;
   RxInt selectedColorIndex = 0.obs;
+
+  @override
+  void onClose() {
+    // Clear all data when controller is disposed
+    clearProductForm();
+    categoriesList.clear();
+    subCategoriesList.clear();
+    category.clear();
+    productImagesLinks.clear();
+    for (int i = 0; i < productImagesList.length; i++) {
+      productImagesList[i] = null;
+    }
+    super.onClose();
+  }
 
   Future<void> getCategories() async {
     var data = await rootBundle.loadString("lib/services/category_model.json");
@@ -78,9 +97,14 @@ class ProductsController extends GetxController {
         imageQuality: 100,
       );
       if (picked == null) return;
-      productImagesList[index] = File(picked.path);
+
+      if (context.mounted) {
+        productImagesList[index] = File(picked.path);
+      }
     } catch (e) {
-      VxToast.show(context, msg: e.toString());
+      if (context.mounted) {
+        VxToast.show(context, msg: e.toString());
+      }
     }
   }
 

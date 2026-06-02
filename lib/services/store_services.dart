@@ -12,7 +12,7 @@ class StoreServices {
   static Stream<QuerySnapshot> getMessages(String uid) {
     return firestore
         .collection(chatsCollection)
-        .where("toId", isEqualTo: uid)
+        .where("users.$uid", isEqualTo: uid)
         .snapshots();
   }
 
@@ -81,7 +81,7 @@ class StoreServices {
         yield avg;
       }
     } catch (e) {
-      print("Error in streamAverageRating: $e");
+      // print("Error in streamAverageRating: $e");
       yield 0.0;
     }
   }

@@ -5,6 +5,11 @@ FirebaseAuth auth = FirebaseAuth.instance;
 FirebaseFirestore firestore = FirebaseFirestore.instance;
 User? currentUser = auth.currentUser;
 
+// Function to update current user reference
+void updateCurrentUser() {
+  currentUser = auth.currentUser;
+}
+
 // collections
 const vendorsCollection = "vendors";
 const shopCollection = "shop";

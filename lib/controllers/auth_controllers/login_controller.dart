@@ -2,7 +2,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:sellerside_mart_app/constants/exports.dart';
 
 import '../../firebase/firebase_constants.dart';
-import 'auth_controller.dart';
 
 class LoginController extends GetxController {
   RxBool obsText = true.obs;
@@ -38,6 +37,9 @@ class LoginController extends GetxController {
           emailController.clear();
           passwordController.clear();
 
+          // Update currentUser reference
+          updateCurrentUser();
+
           VxToast.show(context, msg: "Login Successful!");
           Get.offAll(() => const Dashboard());
           Get.snackbar(
@@ -54,7 +56,7 @@ class LoginController extends GetxController {
       }
     } catch (e) {
       VxToast.show(context, msg: "Email or Password is incorrect!");
-      print("Error during login: $e");
+      // print("Error during login: $e");
     } finally {
       isLoading.value = false;
     }

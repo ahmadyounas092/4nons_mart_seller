@@ -163,10 +163,12 @@ Widget editProfileTextfields(BuildContext context) {
                             imageUrl: controller.profileImageLink,
                           );
 
-                          VxToast.show(
-                            context,
-                            msg: "Profile updated successfully",
-                          );
+                          if (context.mounted) {
+                            VxToast.show(
+                              context,
+                              msg: "Profile updated successfully",
+                            );
+                          }
 
                           controller.oldPassController.clear();
                           controller.newPassController.clear();

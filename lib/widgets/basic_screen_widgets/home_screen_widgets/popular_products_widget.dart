@@ -4,6 +4,11 @@ import 'package:sellerside_mart_app/firebase/firebase_constants.dart';
 import 'package:sellerside_mart_app/services/store_services.dart';
 
 Widget popularProductsWidget() {
+  // Check if user is logged in
+  if (currentUser?.uid == null) {
+    return Center(child: BoldText(text: "Please login to view products"));
+  }
+
   return StreamBuilder(
     stream: StoreServices.getAllProducts(currentUser!.uid),
     builder: (context, AsyncSnapshot<QuerySnapshot> snapshot) {

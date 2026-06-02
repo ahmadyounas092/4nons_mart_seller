@@ -68,8 +68,10 @@ class AddProductScreen extends StatelessWidget {
                       }
 
                       await controller.uploadProduct();
-                      controller.clearProductForm();
-                      VxToast.show(context, msg: "Uploaded Successfully");
+                      if (context.mounted) {
+                        controller.clearProductForm();
+                        VxToast.show(context, msg: "Uploaded Successfully");
+                      }
                     }),
           ),
           10.widthBox,
@@ -182,8 +184,9 @@ class AddProductScreen extends StatelessWidget {
                 10.heightBox,
                 TextFormField(
                   validator: (value) {
-                    if (value!.trim().isEmpty)
+                    if (value!.trim().isEmpty) {
                       return "Please add product rating";
+                    }
                     final rating = double.tryParse(value);
                     if (rating == null) return "Please enter a valid number";
                     if (rating > 5) return "Rating can't be more than 5";
