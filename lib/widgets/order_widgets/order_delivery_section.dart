@@ -20,13 +20,13 @@ Widget orderDeliverySection(dynamic data) {
                       textSize: 18,
                     ),
                     SwitchListTile(
-                      activeColor: green,
+                      activeThumbColor: green,
                       value: true,
                       onChanged: (value) {},
                       title: BoldText(text: "Placed", textColor: fontGrey),
                     ),
                     SwitchListTile(
-                      activeColor: green,
+                      activeThumbColor: green,
                       value: controller.isConfirmed.value,
                       onChanged: (value) {
                         controller.isConfirmed.value = value;
@@ -39,7 +39,7 @@ Widget orderDeliverySection(dynamic data) {
                       title: BoldText(text: "Confirmed", textColor: fontGrey),
                     ),
                     SwitchListTile(
-                      activeColor: green,
+                      activeThumbColor: green,
                       value: controller.onDelivery.value,
                       onChanged: (value) {
                         controller.onDelivery.value = value;
@@ -52,7 +52,7 @@ Widget orderDeliverySection(dynamic data) {
                       title: BoldText(text: "on Delivery", textColor: fontGrey),
                     ),
                     SwitchListTile(
-                      activeColor: green,
+                      activeThumbColor: green,
                       value: controller.isDelivered.value,
                       onChanged: (value) {
                         controller.isDelivered.value = value;
